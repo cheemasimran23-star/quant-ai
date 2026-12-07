@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QUANT AI · Market Intelligence</title>
+  <link rel="stylesheet" href="/market.css">
+  <script defer src="/market.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">Q</span><strong>QUANT AI</strong></div>
+  <span class="paper">PAPER ONLY</span>
+</header>
+<main>
+  <section class="intro" aria-labelledby="title">
+    <div><h1 id="title">Market intelligence</h1><p>Hyperliquid perpetuals</p></div>
+    <div class="controls">
+      <label>Market<select id="symbol"><option>BTC</option><option>ETH</option><option>SOL</option></select></label>
+      <label>Interval<select id="interval"><option>1m</option><option>5m</option><option>15m</option><option>1h</option></select></label>
+      <label>As of (local)<input id="cutoff" type="datetime-local" step="1"></label>
+      <button id="latest" type="button">Latest</button>
+    </div>
+  </section>
+  <p id="status" role="status">Loading recorded market data…</p>
+  <div class="grid">
+    <section class="panel chart">
+      <div class="panel-head"><h2>Closing price</h2><span id="series"></span></div>
+      <strong class="price" id="price">—</strong>
+      <canvas id="chart" role="img" aria-label="History of elapsed candle closing prices"></canvas>
+      <div class="axis"><span id="first"></span><span id="last"></span></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Market depth</h2><span>Top 5 levels</span></div>
+      <dl class="quote" id="quote"></dl>
+      <table>
+        <thead><tr><th scope="col">Bid price</th><th scope="col">Size</th><th scope="col">Ask price</th><th scope="col">Size</th></tr></thead>
+        <tbody id="depth"><tr><td colspan="4">Waiting for observations</td></tr></tbody>
+      </table>
+      <p class="muted" id="trade"></p>
+    </section>
+    <section class="panel indicators">
+      <div class="panel-head"><h2>Feature snapshot</h2><span>Elapsed candles</span></div>
+      <dl id="features"></dl>
+    </section>
+  </div>
+  <footer>Bounce trap research · Unvalidated strategy</footer>
+</main>
+</body>
+</html>
